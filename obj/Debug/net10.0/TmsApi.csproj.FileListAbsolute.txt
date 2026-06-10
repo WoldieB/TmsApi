@@ -26,3 +26,4 @@ F:\C#\TmsApi\obj\Debug\net10.0\refint\TmsApi.dll
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.pdb
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.genruntimeconfig.cache
 F:\C#\TmsApi\obj\Debug\net10.0\ref\TmsApi.dll
+F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.sourcelink.json

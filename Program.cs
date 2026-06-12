@@ -1,23 +1,57 @@
 using Microsoft.AspNetCore.Authentication;
+using TmsApi;
 var builder = WebApplication.CreateBuilder(args);
-builder.Services
-    .AddAuthentication("Training")
-    .AddScheme<AuthenticationSchemeOptions,
-        TrainingAuthHandler>("Training", null);
+
+// 🔧 SERVICES
+builder.Services.AddAuthentication("Training")
+    .AddScheme<AuthenticationSchemeOptions, TrainingAuthHandler>(
+        "Training", null);
+
 builder.Services.AddAuthorization();
+
+builder.Services.AddSingleton<EnrollmentWorker>();
+builder.Services.AddSingleton<IEnrollmentService, EnrollmentService>();
+
+// 🔧 DI VALIDATION
+builder.Host.UseDefaultServiceProvider(options =>
+{
+    options.ValidateScopes = true;
+    options.ValidateOnBuild = true;
+});
+
+
+builder.Services
+    .AddOptions<PaymentOptions>()
+    .BindConfiguration("Payments")
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
 var app = builder.Build();
+
+// 🔧 MIDDLEWARE ORDER
+app.UseMiddleware<RequestLoggingMiddleware>();
+
+app.UseExceptionHandler("/error");
+
+app.UseHttpsRedirection();
+
 app.UseRouting();
+
 app.UseAuthentication();
+
 app.UseAuthorization();
 
-app.MapGet("/api/assessments/results", () =>
+// ENDPOINT
+app.MapGet("/test-enroll",
+async (IEnrollmentService service) =>
 {
-    return Results.Ok(new
-    {
-        courseCode = "CS-101",
-        studentId = "S-001",
-        letterGrade = "A"
-    });
-})
-.RequireAuthorization();
+    await service.EnrollAsync("S-001", "CS-101");
+
+    await service.EnrollAsync("S-001", "CS-101");
+
+    return Results.Ok();
+});
+
 app.Run();
+
+

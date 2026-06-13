@@ -1,8 +1,14 @@
 using Microsoft.AspNetCore.Authentication;
 using TmsApi;
-var builder = WebApplication.CreateBuilder(args);
 
-// 🔧 SERVICES
+
+using Scalar.AspNetCore;
+var builder = WebApplication.CreateBuilder(args);
+// ... your existing service registrations ... 
+builder.Services.AddOpenApi();
+
+
+builder.Services.AddControllers();
 builder.Services.AddAuthentication("Training")
     .AddScheme<AuthenticationSchemeOptions, TrainingAuthHandler>(
         "Training", null);
@@ -41,6 +47,8 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
+app.MapControllers();
+
 // ENDPOINT
 app.MapGet("/test-enroll",
 async (IEnrollmentService service) =>
@@ -52,6 +60,10 @@ async (IEnrollmentService service) =>
     return Results.Ok();
 });
 
+app.MapGet("/api/error", () =>
+{
+throw new TmsDatabaseException("Simulated database failure for ProblemDetails testing");
+});
 app.Run();
 
 

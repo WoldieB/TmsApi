@@ -98,3 +98,4 @@ public class EnrollmentService : IEnrollmentService
     }
 }
 
+public class TmsDatabaseException(string message) : Exception(message);

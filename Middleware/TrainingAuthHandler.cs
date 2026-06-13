@@ -3,6 +3,8 @@ using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
 
+namespace TmsApi;
+
 public class TrainingAuthHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
     public TrainingAuthHandler(
@@ -20,7 +22,6 @@ public class TrainingAuthHandler : AuthenticationHandler<AuthenticationSchemeOpt
             return Task.FromResult(
                 AuthenticateResult.Fail("Missing training user header."));
         }
-
         var claims = new[]
         {
             new Claim(ClaimTypes.Name, Request.Headers["X-Training-User"]!)

@@ -12,6 +12,7 @@ F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.AssemblyInfoInputs.cache
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.AssemblyInfo.cs
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.csproj.CoreCompileInputs.cache
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.MvcApplicationPartsAssemblyInfo.cache
+F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.sourcelink.json
 F:\C#\TmsApi\obj\Debug\net10.0\rjimswa.dswa.cache.json
 F:\C#\TmsApi\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 F:\C#\TmsApi\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -26,4 +27,9 @@ F:\C#\TmsApi\obj\Debug\net10.0\refint\TmsApi.dll
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.pdb
 F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.genruntimeconfig.cache
 F:\C#\TmsApi\obj\Debug\net10.0\ref\TmsApi.dll
-F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.sourcelink.json
+F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.csproj.AssemblyReference.cache
+F:\C#\TmsApi\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+F:\C#\TmsApi\bin\Debug\net10.0\Microsoft.OpenApi.dll
+F:\C#\TmsApi\bin\Debug\net10.0\Scalar.AspNetCore.dll
+F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.MvcApplicationPartsAssemblyInfo.cs
+F:\C#\TmsApi\obj\Debug\net10.0\TmsApi.csproj.Up2Date

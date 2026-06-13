@@ -119,19 +119,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Test\\.nuget\\packages\\": {}
+    "C:\\Users\\CSUG\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\C#\\TmsApi\\TmsApi.csproj",
+      "projectUniqueName": "C:\\WB\\TmsApi\\TmsApi.csproj",
       "projectName": "TmsApi",
-      "projectPath": "F:\\C#\\TmsApi\\TmsApi.csproj",
-      "packagesPath": "C:\\Users\\Test\\.nuget\\packages\\",
-      "outputPath": "F:\\C#\\TmsApi\\obj\\",
+      "projectPath": "C:\\WB\\TmsApi\\TmsApi.csproj",
+      "packagesPath": "C:\\Users\\CSUG\\.nuget\\packages\\",
+      "outputPath": "C:\\WB\\TmsApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Test\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\CSUG\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"

@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using TmsApi;
 
-
 using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 // ... your existing service registrations ... 
@@ -37,7 +36,17 @@ var app = builder.Build();
 // 🔧 MIDDLEWARE ORDER
 app.UseMiddleware<RequestLoggingMiddleware>();
 
-app.UseExceptionHandler("/error");
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
+else
+{
+    app.UseExceptionHandler("/error");
+}
+
+
 
 app.UseHttpsRedirection();
 
@@ -50,20 +59,20 @@ app.UseAuthorization();
 app.MapControllers();
 
 // ENDPOINT
-app.MapGet("/test-enroll",
-async (IEnrollmentService service) =>
-{
-    await service.EnrollAsync("S-001", "CS-101");
+// app.MapGet("/test-enroll",
+// async (IEnrollmentService service) =>
+// {
+//     await service.EnrollAsync("S-001", "CS-101");
 
-    await service.EnrollAsync("S-001", "CS-101");
+//     await service.EnrollAsync("S-001", "CS-101");
 
-    return Results.Ok();
-});
+//     return Results.Ok();
+// });
 
-app.MapGet("/api/error", () =>
-{
-throw new TmsDatabaseException("Simulated database failure for ProblemDetails testing");
-});
+// app.MapGet("/api/error", () =>
+// {
+// throw new TmsDatabaseException("Simulated database failure for ProblemDetails testing");
+// });
 app.Run();
 
 

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\C#\\TmsApi\\TmsApi.csproj": {}
+    "C:\\Users\\Test\\Desktop\\WB\\WB\\TmsApi\\TmsApi.csproj": {}
   },
   "projects": {
-    "F:\\C#\\TmsApi\\TmsApi.csproj": {
+    "C:\\Users\\Test\\Desktop\\WB\\WB\\TmsApi\\TmsApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\C#\\TmsApi\\TmsApi.csproj",
+        "projectUniqueName": "C:\\Users\\Test\\Desktop\\WB\\WB\\TmsApi\\TmsApi.csproj",
         "projectName": "TmsApi",
-        "projectPath": "F:\\C#\\TmsApi\\TmsApi.csproj",
+        "projectPath": "C:\\Users\\Test\\Desktop\\WB\\WB\\TmsApi\\TmsApi.csproj",
         "packagesPath": "C:\\Users\\Test\\.nuget\\packages\\",
-        "outputPath": "F:\\C#\\TmsApi\\obj\\",
+        "outputPath": "C:\\Users\\Test\\Desktop\\WB\\WB\\TmsApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Test\\AppData\\Roaming\\NuGet\\NuGet.Config"

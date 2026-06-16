@@ -2,10 +2,10 @@ using Microsoft.Extensions.Logging;
 
 public interface IEnrollmentService
 {
-    Task<EnrollmentRecord> EnrollAsync(string studentId, string courseCode);
-    Task<EnrollmentRecord?> GetByIdAsync(string id);
-    Task<IReadOnlyList<EnrollmentRecord>> GetAllAsync();
-    Task<bool> DeleteAsync(string id);
+    Task<EnrollmentRecord> EnrollAsync(string studentId, string courseCode); // create enrollment data
+    Task<EnrollmentRecord?> GetByIdAsync(string id); // ready by id
+    Task<IReadOnlyList<EnrollmentRecord>> GetAllAsync(); // read all
+    Task<bool> DeleteAsync(string id); // delete by id
 }
 
 public class EnrollmentService : IEnrollmentService

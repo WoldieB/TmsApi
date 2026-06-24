@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Linq;
 using TmsApi.Data;
+using TmsApi.Entities;
 namespace TmsApi.Controllers;
 [ApiController]
 [Route("api/test")]
@@ -17,5 +18,27 @@ Console.WriteLine(">>> STEP 3: Materializing query into a C#List...");
 var results = orderedQuery.ToList(); // Execution is triggeredhere
 Console.WriteLine(">>> STEP 4: Materialization finished. Listpopulated.\n");
 return Ok(results);
+}
+
+// Non-translatable helper method
+private static bool IsHonorRoll(decimal gpa)
+{
+return gpa >= 3.5m;
+}
+[HttpGet("translation-fail")]
+public IActionResult TestTranslationFail()
+{
+Console.WriteLine("\n>>> STEP 1: Running non-translatable query...");
+try
+{
+var students = context.Students
+.Where(s => IsHonorRoll(s.GPA)) // EF Core does not know how to map this method to SQL
+.ToList();
+return Ok(students);
+}
+catch (Exception ex)
+{
+Console.WriteLine($">>> EXCEPTION CAUGHT: {ex.Message}\n");return BadRequest(new { Message = ex.Message });
+}
 }
 }

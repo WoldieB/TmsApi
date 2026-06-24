@@ -3,6 +3,7 @@ using TmsApi;
 
 using Microsoft.EntityFrameworkCore;
 using TmsApi.Data;
+using TmsApi.Entities;
 
 using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);

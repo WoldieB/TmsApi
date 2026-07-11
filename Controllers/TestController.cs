@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+
 using System;
 using System.Linq;
 using TmsApi.Data;
@@ -41,4 +43,34 @@ catch (Exception ex)
 Console.WriteLine($">>> EXCEPTION CAUGHT: {ex.Message}\n");return BadRequest(new { Message = ex.Message });
 }
 }
+
+[HttpGet("students")]
+public IActionResult GetStudentsPaged([FromQuery] int page = 1)
+{
+    const int pageSize = 20;
+    var results = context.Students
+        .OrderBy(s => s.Name)
+        .Skip((page - 1) * pageSize)
+        .Take(pageSize)
+        .ToList();
+    return Ok(results);
+}
+
+[HttpGet("top-courses")]
+public IActionResult GetTopCourses()
+{
+    var results = context.Enrollments
+        .GroupBy(e => e.Course.Title)
+        .Select(g => new { CourseTitle = g.Key, Count = g.Count() })
+        .OrderByDescending(x => x.Count)
+        .Take(5)
+        .ToList();
+    return Ok(results);
+}
+
+
+
+
+
+
 }

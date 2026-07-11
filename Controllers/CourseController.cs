@@ -17,7 +17,7 @@ public async Task<IActionResult> GetAll()
 
     }
     [HttpGet ("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(int id)
     {
         var courses= await CourseService.GetByIdAsync(id);
         return courses is not null? Ok(courses): NotFound();
@@ -25,14 +25,16 @@ public async Task<IActionResult> GetAll()
 
 [HttpPost]
 public async Task<IActionResult> Create([FromBody] CreateCourseRequest request)
-    {
-        var reg=await CourseService.CreateAsync(request.code, request.title,request.credit);
-         return CreatedAtAction(nameof(GetById), new { id = reg.id }, reg);
-    }
+{
+    var reg = await CourseService.CreateAsync(request.code, request.title, request.capacity);
+    return CreatedAtAction(nameof(GetById), new { id = reg.Id }, reg);
+}
+
+
 
     [HttpDelete ("{id}")]
 
-    public async Task<IActionResult> Delete(string id)
+    public async Task<IActionResult> Delete(int id)
     {
         var delete = await CourseService.DeleteAsync(id);
         return delete ? NoContent() : NotFound();
@@ -40,4 +42,4 @@ public async Task<IActionResult> Create([FromBody] CreateCourseRequest request)
     }
 
 }
-public record CreateCourseRequest(string code, string title, int credit);
+public record CreateCourseRequest(string code, string title, int capacity);

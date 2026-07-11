@@ -1,85 +1,101 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-
+using TmsApi.Data;  
+using TmsApi.Entities;
 
 public interface ICourseService
 {
-    Task<CourseRecord> CreateAsync(string code, string title, int credit);
-    Task<CourseRecord?> GetByIdAsync(string id);
-    Task<IReadOnlyList<CourseRecord>> GetAllAsync();
-    Task<bool> DeleteAsync(string id);
+    Task<Course> CreateAsync(string code, string title, int capacity);
+    Task<Course?> GetByIdAsync(int id);
+    Task<IReadOnlyList<Course>> GetAllAsync();
+    Task<bool> DeleteAsync(int id);
+    Task<List<object>> GetTopCoursesAsync(CancellationToken ct);
 }
 
-public class CourseService :ICourseService
+public class CourseService : ICourseService
 {
-    private readonly Dictionary<string, CourseRecord> _store = new();
+    private readonly TmsDbContext _context;
     private readonly ILogger<CourseService> _logger;
-    public CourseService(ILogger<CourseService> logger)
+
+    public CourseService(TmsDbContext context, ILogger<CourseService> logger)
     {
+        _context = context;
         _logger = logger;
     }
 
-    public Task<CourseRecord> CreateAsync(string code, string title, int credit)
+    public async Task<Course> CreateAsync(string code, string title, int capacity)
     {
-        var existing = _store.Values.FirstOrDefault(c => c.code == code);
+        var existing = await _context.Courses.FirstOrDefaultAsync(c => c.Code == code);
         if (existing is not null)
         {
             _logger.LogWarning(
                 "Duplicate course creation attempt {Code} already exists (record {CourseId})",
                 code,
-                existing.id);
+                existing.Id);
 
-            return Task.FromResult(existing);
+            return existing;
         }
-        var id = Guid.NewGuid().ToString("N")[..8];
 
-        var record = new CourseRecord(
-            id,
-            code,
-            title,
-            credit,
-            DateTime.UtcNow);
+        var course = new Course
+        {
+            Code = code,
+            Title = title,
+            Capacity = capacity
+        };
 
-        _store[id] = record;
+        _context.Courses.Add(course);
+        await _context.SaveChangesAsync();
 
         _logger.LogInformation(
             "Created course {Title} ({Code}) record {CourseId}",
             title,
             code,
-            id);
+            course.Id);
 
-        return Task.FromResult(record);
+        return course;
     }
 
-public Task<CourseRecord?> GetByIdAsync(string id)
+    public async Task<Course?> GetByIdAsync(int id)
     {
-        _store.TryGetValue(id, out var record);
+        var course = await _context.Courses.FindAsync(id);
 
-        if(record is null)
+        if (course is null)
         {
-            _logger.LogWarning("Course record {CourseId} not found",id);
+            _logger.LogWarning("Course record {CourseId} not found", id);
         }
-        return Task.FromResult(record);
+
+        return course;
     }
 
-    public Task <IReadOnlyList<CourseRecord>> GetAllAsync()
+    public async Task<IReadOnlyList<Course>> GetAllAsync()
     {
-        IReadOnlyList<CourseRecord> records =_store.Values.ToList();
-        return Task.FromResult(records);
+        return await _context.Courses.ToListAsync();
     }
 
-public Task<bool> DeleteAsync(string id)
+    public async Task<bool> DeleteAsync(int id)
     {
-        var removed = _store.Remove(id);
-
-        if(removed)
-        {
-            _logger.LogWarning("Deleted course record {CourseId}", id);
-        }
-        else
+        var course = await _context.Courses.FindAsync(id);
+        if (course is null)
         {
             _logger.LogWarning("Failed to delete course record {CourseId} not found", id);
+            return false;
         }
 
-        return Task.FromResult(removed);
+        _context.Courses.Remove(course);
+        await _context.SaveChangesAsync();
+
+        _logger.LogInformation("Deleted course record {CourseId}", id);
+        return true;
+    }
+
+    public async Task<List<object>> GetTopCoursesAsync(CancellationToken ct)
+    {
+        return await _context.Enrollments
+            .GroupBy(e => e.Course.Title)
+            .Select(g => new { CourseTitle = g.Key, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .Take(5)
+            .Cast<object>()
+            .ToListAsync(ct);
     }
 }

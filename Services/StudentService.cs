@@ -1,4 +1,6 @@
-using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
+using TmsApi.Data;
+using TmsApi.Entities;
 
 public interface IStudentService{   
     Task<StudentRecord> CreateAsync(string name, string email);
@@ -78,4 +80,6 @@ public class StudentService : IStudentService
         }
         return Task.FromResult(removed);
     }
+
+ 
 }
